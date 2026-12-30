@@ -32,13 +32,6 @@ jobs:
         run: |
           unzip -q Siled-Vanhard-1.0.0-siled-correcao-crash-compilacao.zip -d build-src
           cd build-src/Siled-Vanhard
-          sed -i \
-            -e 's/composeBom = "2026.09.00"/composeBom = "2025.12.00"/' \
-            -e 's/okhttp = "5.5.1"/okhttp = "5.3.2"/' \
-            gradle/libs.versions.toml
-          sed -n '/composeBom =/p; /okhttp =/p' gradle/libs.versions.toml
-          sed -i 's/compileSdk = 37/compileSdk = 36/' app/build.gradle.kts
-          sed -i '/import androidx.compose.foundation.layout.weight/d' app/src/main/java/com/phoneuse/ui/voice/AssistantLauncherSheet.kt
           chmod +x ./gradlew
           ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
 
