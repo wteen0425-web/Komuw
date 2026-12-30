@@ -26,12 +26,18 @@ jobs:
       - name: Install Android SDK components
         run: |
           yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --channel=3 --install "platform-tools" "platforms;android-37" "build-tools;36.0.0"
+          sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Extract and build
         run: |
           unzip -q Siled-Vanhard-1.0.0-siled-correcao-crash-compilacao.zip -d build-src
           cd build-src/Siled-Vanhard
+          sed -i \
+            -e 's/composeBom = "2026.09.00"/composeBom = "2025.12.00"/' \
+            -e 's/okhttp = "5.5.1"/okhttp = "5.3.2"/' \
+            gradle/libs.versions.toml
+          sed -n '/composeBom =/p; /okhttp =/p' gradle/libs.versions.toml
+          sed -i 's/compileSdk = 37/compileSdk = 36/' app/build.gradle.kts
           chmod +x ./gradlew
           ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
 
