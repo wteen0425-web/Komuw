@@ -38,6 +38,7 @@ jobs:
             gradle/libs.versions.toml
           sed -n '/composeBom =/p; /okhttp =/p' gradle/libs.versions.toml
           sed -i 's/compileSdk = 37/compileSdk = 36/' app/build.gradle.kts
+          sed -i '/import androidx.compose.foundation.layout.weight/d' app/src/main/java/com/phoneuse/ui/voice/AssistantLauncherSheet.kt
           chmod +x ./gradlew
           ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
 
